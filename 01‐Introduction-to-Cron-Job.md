@@ -265,3 +265,26 @@ In this module, you have learned:
 - Basic crontab commands.
 
 Cron Jobs provide a simple and effective mechanism for automating repetitive tasks and are widely used in system administration, server management, and DevOps.
+
+
+## 11. Additional References
+
+The following resources provide additional information about Cron Jobs, task scheduling, and basic Cron management in Linux and macOS.
+
+| Resource | Description |
+|----------|-------------|
+| [Wikipedia – Cron](https://en.wikipedia.org/wiki/Cron) | General introduction to Cron, its history, functionality, and applications. |
+| [Ubuntu – Cron How-To](https://help.ubuntu.com/community/CronHowto) | Beginner-friendly guide to configuring and managing Cron Jobs in Ubuntu. |
+| [DigitalOcean – How to Use Cron to Automate Tasks](https://www.digitalocean.com/community/tutorials/how-to-use-cron-to-automate-tasks-on-ubuntu-1804) | Practical introduction to Cron and automated task scheduling in Linux. |
+| [Linux Cron Manual](https://man7.org/linux/man-pages/man8/cron.8.html) | Technical documentation on the Cron background service. |
+| [Linux Crontab Manual](https://man7.org/linux/man-pages/man1/crontab.1.html) | Reference for basic crontab commands and configuration management. |
+| [macOS Cron Manual](https://keith.github.io/xcode-man-pages/cron.8.html) | Technical reference for the Cron service on macOS. |
+| [macOS Crontab Manual](https://keith.github.io/xcode-man-pages/crontab.1.html) | Reference for managing Cron Jobs on macOS. |
+| [Apple Developer – Scheduling Timed Jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html) | Apple documentation explaining task scheduling using Cron and launchd. |
+
+> [!TIP]
+> Beginners are encouraged to start with the Ubuntu Cron How-To or DigitalOcean tutorial before exploring the technical manuals.
+
+> [!NOTE]
+> Although Linux and macOS use different service managers, both operating systems support the same fundamental crontab commands.
+

@@ -55,25 +55,95 @@ Remote file synchronization is commonly used in:
 
 ## 3. Lab Architecture
 
-This lab requires two computers or servers connected through a network.
+### Architecture Overview
+
+The following diagram illustrates the complete architecture of automated remote file synchronization between two servers using Cron Job, Bash Shell Script, rsync, and SSH.
 
 ```mermaid
 flowchart LR
-    subgraph A[Server A - Production Server]
-        CRON[Cron Job]
-        SCRIPT[remote-backup.sh]
-        SOURCE[Source Directory]
+
+    subgraph A["Server A - Production Server (192.168.1.10)"]
+        direction TB
+
+        CRON["Cron Job<br/>Every minute"]
+        SCRIPT["Shell Script<br/>remote-backup.sh"]
+        RSYNC_A["rsync<br/>File Synchronization"]
+        SOURCE["Source Files<br/>~/cron-demo/source/"]
+        PRIVATE["SSH Private Key<br/>cron_lab_ed25519"]
+        LOG["Execution Log<br/>remote-backup.log"]
 
         CRON --> SCRIPT
-        SOURCE --> SCRIPT
+        SCRIPT --> RSYNC_A
+        SOURCE --> RSYNC_A
+        PRIVATE -.-> RSYNC_A
+        SCRIPT --> LOG
+        RSYNC_A --> LOG
     end
 
-    subgraph B[Server B - Backup Server]
-        BACKUP[Backup Directory]
+    subgraph B["Server B - Backup Server (192.168.1.20)"]
+        direction TB
+
+        PUBLIC["SSH Public Key<br/>authorized_keys"]
+        SSH["SSH Server<br/>TCP Port 22"]
+        RSYNC_B["rsync<br/>Receive Files"]
+        BACKUP["Backup Files<br/>~/cron-demo/backup/"]
+
+        PUBLIC -.-> SSH
+        SSH --> RSYNC_B
+        RSYNC_B --> BACKUP
     end
 
-    SCRIPT -->|rsync over SSH| BACKUP
+    RSYNC_A -->|"Encrypted SSH Connection"| SSH
+
+    style A fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    style B fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d
+
+    classDef production fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef backup fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef security fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef logging fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+    class CRON,SCRIPT,RSYNC_A,SOURCE production
+    class SSH,RSYNC_B,BACKUP backup
+    class PRIVATE,PUBLIC security
+    class LOG logging
 ```
+
+**Figure 1: Automated Remote Backup Architecture Using Cron, Bash, rsync and SSH**
+
+### Execution Workflow
+
+1. Cron triggers the scheduled backup task every minute.
+2. Cron executes the `remote-backup.sh` shell script.
+3. The shell script validates the source directory.
+4. rsync identifies new and modified source files.
+5. SSH establishes an encrypted connection to Server B.
+6. SSH Key Authentication authenticates the connection without manual interaction.
+7. rsync transfers the required files to Server B.
+8. Server B stores the synchronized files in the backup directory.
+9. Execution results and error messages are recorded in `remote-backup.log`.
+
+### Architecture Components
+
+| Component | Location | Responsibility |
+|-----------|----------|----------------|
+| Cron Job | Server A | Schedules automated backup execution |
+| Shell Script | Server A | Manages the backup process |
+| Source Directory | Server A | Stores original files |
+| rsync | Both servers | Performs file synchronization |
+| SSH Client | Server A | Initiates the secure connection |
+| SSH Private Key | Server A | Provides authentication credentials |
+| SSH Public Key | Server B | Authorizes SSH authentication |
+| SSH Server | Server B | Accepts secure remote connections |
+| Backup Directory | Server B | Stores synchronized files |
+| Execution Log | Server A | Records execution results and errors |
+
+> [!NOTE]
+> This architecture implements the Push Backup approach, where Server A initiates the connection and transfers files to Server B.
+
+> [!IMPORTANT]
+> Only Server A requires a Cron Job. Server B receives the synchronized files through SSH.
+
 
 ### Server Configuration
 

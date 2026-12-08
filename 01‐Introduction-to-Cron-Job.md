@@ -179,6 +179,71 @@ Active: active (running)
 > [!NOTE]
 > macOS users can skip Step 4 because macOS does not use systemctl.
 
+
+### Step 5: Check the Cron Service (macOS Only)
+
+For students using macOS, execute the following command:
+
+```bash
+sudo launchctl print system/com.vix.cron
+```
+
+This command displays information about the Cron service, including its current state.
+
+To check whether the Cron process is currently running:
+
+```bash
+pgrep -lf cron
+```
+
+Example output:
+
+```text
+123 /usr/sbin/cron
+```
+
+The process ID (PID) may vary.
+
+Alternatively, use:
+
+```bash
+ps aux | grep '[c]ron'
+```
+
+To check whether any Cron Jobs have been configured:
+
+```bash
+crontab -l
+```
+
+> [!NOTE]
+> macOS uses launchd to manage background services. The Cron process may not be running if no Cron Jobs have been configured. This does not necessarily indicate a problem.
+
+
+### Comparison between Ubuntu and macOS
+
+| Operation | Ubuntu | macOS |
+|-----------|--------|-------|
+| Service Manager | `systemd` | `launchd` |
+| Check Cron Service | `sudo systemctl status cron` | `sudo launchctl print system/com.vix.cron` |
+| Check Cron Process | `pgrep -lf cron` | `pgrep -lf cron` |
+| List Cron Jobs | `crontab -l` | `crontab -l` |
+| Create or Edit Cron Jobs | `crontab -e` | `crontab -e` |
+| Remove All Cron Jobs | `crontab -r` | `crontab -r` |
+| Cron Executable | `/usr/sbin/cron` | `/usr/sbin/cron` |
+| Crontab Executable | `/usr/bin/crontab` | `/usr/bin/crontab` |
+
+> [!NOTE]
+> Ubuntu uses `systemd`, while macOS uses `launchd` to manage background services. However, both operating systems support the same basic `crontab` commands.
+
+> [!TIP]
+> Although Apple recommends `launchd` for task scheduling, Cron is still supported on macOS and is suitable for this hands-on lab.
+
+> [!WARNING]
+> The `crontab -r` command removes all scheduled Cron Jobs for the current user. Use this command carefully.
+
+
+
 ## 9. Review Questions
 
 1. What is a Cron Job?
